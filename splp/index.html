@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SPLP — Strongly Polynomial LP | PSEUDO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -88,56 +91,103 @@
             <h3>OptimalCertificate</h3>
             <span class="badge badge-green">OPTIMAL</span>
           </div>
-          <p>
+          <p style="margin-bottom: 0.75rem;">
             Strictly complementary primal–dual pair $(x, y)$:
             $$s = b - Ax \ge 0,\; y \ge 0,\; A^\top y = c$$
             $$s^\top y = 0,\; s + y > 0$$
           </p>
+          <a href="playground/?preset=degenerate" class="badge badge-blue">Try Degenerate Preset →</a>
         </div>
         <div class="card">
           <div class="card-header">
             <h3>UnboundedCertificate</h3>
             <span class="badge badge-amber">UNBOUNDED</span>
           </div>
-          <p>
+          <p style="margin-bottom: 0.75rem;">
             Primal feasible point $x$ and improving recession ray $r$:
             $$Ax \le b,\; Ar \le 0,\; c^\top r > 0$$
           </p>
+          <a href="playground/?preset=unbounded" class="badge badge-blue">Try Unbounded Preset →</a>
         </div>
         <div class="card">
           <div class="card-header">
             <h3>InfeasibleCertificate</h3>
             <span class="badge badge-red">INFEASIBLE</span>
           </div>
-          <p>
+          <p style="margin-bottom: 0.75rem;">
             Minimal-support Farkas certificate $y$:
             $$y \ge 0,\; A^\top y = 0,\; b^\top y < 0$$
             $$|\mathrm{supp}(y)| \le 1 + \mathrm{rank}(A)$$
           </p>
+          <a href="playground/?preset=infeasible" class="badge badge-blue">Try Farkas Preset →</a>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <h2 class="section-title">Pipeline Architecture</h2>
+      <h2 class="section-title">Interactive Pipeline Architecture</h2>
       <p class="section-sub">
-        Homogenized subspaces $C = \{(\alpha b - Ax, \alpha)\}$ and $C^\perp = \{(y, -b^\top y) : A^\top y = 0\}$
-        embed into $W = C \times C^\perp$ over paired slots $[N] \times \{+1, -1\}$.
+        Click any stage below to inspect its exact role and whether it runs in exact <code>Fraction</code>
+        arithmetic or calibrated/heuristic search.
       </p>
       <div class="pipeline">
-        <div class="pipe-node">subspaces.py<br /><small>C, C_perp, W, B_0</small></div>
+        <button type="button" class="pipe-node active" data-stage="subspaces"
+          data-title="subspaces.py — Homogenized Subspaces"
+          data-kind="Exact Fraction" data-badge="badge-green"
+          data-desc="Builds primal slack subspace C = {(alpha*b - Ax, alpha)}, orthogonal complement C_perp = {(y, -b^T y) : A^T y = 0}, ambient space W = C x C_perp, and ordered row basis B_0 using exact rational RREF and nullspace.">
+          subspaces.py<br /><small>C, C_perp, W, B_0</small>
+        </button>
         <span class="pipe-arrow">→</span>
-        <div class="pipe-node">compression.py<br /><small>Log Proxies &amp; J</small></div>
+        <button type="button" class="pipe-node" data-stage="compression"
+          data-title="compression.py — Logarithmic Compression on Demand"
+          data-kind="Prototype Heuristic" data-badge="badge-amber"
+          data-desc="Computes overflow-free log2(|det|) via int.bit_length(), quantizes proxies f_u to 16 bits, and signals RESTART when a minor is not representable by the dissociated set J.">
+          compression.py<br /><small>Log Proxies &amp; J</small>
+        </button>
         <span class="pipe-arrow">→</span>
-        <div class="pipe-node">calibration.py<br /><small>Surplus &amp; B ≈ WD(p)</small></div>
+        <button type="button" class="pipe-node" data-stage="calibration"
+          data-title="calibration.py — Geometric Calibration"
+          data-kind="Calibrated Rational" data-badge="badge-blue"
+          data-desc="Selects pivots maximizing surplus (f_{u(s)} - h * p_i) under reciprocal scaling D_{i,h}(p) = 2^{-h p_i} and constructs approximate basis B within e = 2^{-48} entrywise error.">
+          calibration.py<br /><small>Surplus &amp; B ≈ WD(p)</small>
+        </button>
         <span class="pipe-arrow">→</span>
-        <div class="pipe-node">label_lp.py<br /><small>LP over B(B)</small></div>
+        <button type="button" class="pipe-node" data-stage="label_lp"
+          data-title="label_lp.py — Bounded LP Label Testing"
+          data-kind="Float64 HiGHS + Slack Guard" data-badge="badge-amber"
+          data-desc="Tests y_{i,+} >= 1/4 over B(B) = {xi * B : ||xi||_inf <= H, -epsilon <= y_s <= 2} using HiGHS, guarded by a slack-verification LP so HiGHS tolerance cannot mask tiny negative violations.">
+          label_lp.py<br /><small>LP over B(B)</small>
+        </button>
         <span class="pipe-arrow">→</span>
-        <div class="pipe-node">price_search.py<br /><small>DECIDE_SIDES</small></div>
+        <button type="button" class="pipe-node" data-stage="price_search"
+          data-title="price_search.py — Extremal Price Search"
+          data-kind="Bounded Probe + Sweep" data-badge="badge-amber"
+          data-desc="Runs recursive market-learning probes (MINIMIZE_PHI + multiplicative wealth updates) and symmetric scale sweeps under explicit restart/probe budgets to output exact side signs z in {-1, +1}^N.">
+          price_search.py<br /><small>DECIDE_SIDES</small>
+        </button>
         <span class="pipe-arrow">→</span>
-        <div class="pipe-node">certificates.py<br /><small>Support Shrinking</small></div>
+        <button type="button" class="pipe-node" data-stage="certificates"
+          data-title="certificates.py — Support Shrinking & Witness Recovery"
+          data-kind="Exact Fraction" data-badge="badge-green"
+          data-desc="Iteratively zeros coordinates via RECOVER_WITNESS until a 1D circuit line remains, then extracts exact primal feasibility, unbounded rays, Farkas vectors, or strictly complementary (x, y) pairs.">
+          certificates.py<br /><small>Support Shrinking</small>
+        </button>
         <span class="pipe-arrow">→</span>
-        <div class="pipe-node" style="border-color: var(--accent-green);">verify.py<br /><small>Exact Fraction Check</small></div>
+        <button type="button" class="pipe-node" data-stage="verify"
+          data-title="verify.py — Independent Rational Verifier"
+          data-kind="Exact Fraction" data-badge="badge-green"
+          data-desc="Independently checks every optimality, complementarity (s^T y = 0, s + y > 0), objective (c^T x), ray (Ar <= 0, c^T r > 0), and Farkas condition in 100% exact Fraction arithmetic before solve_lp returns.">
+          verify.py<br /><small>Exact Fraction Check</small>
+        </button>
+      </div>
+      <div class="pipe-detail" id="pipe-detail">
+        <div class="card-header" style="margin-bottom: 0.4rem;">
+          <strong id="pipe-detail-title">subspaces.py — Homogenized Subspaces</strong>
+          <span class="badge badge-green" id="pipe-detail-badge">Exact Fraction</span>
+        </div>
+        <p id="pipe-detail-desc" style="color: var(--text-secondary); font-size: 0.92rem;">
+          Builds primal slack subspace C = {(alpha*b - Ax, alpha)}, orthogonal complement C_perp = {(y, -b^T y) : A^T y = 0}, ambient space W = C x C_perp, and ordered row basis B_0 using exact rational RREF and nullspace.
+        </p>
       </div>
     </section>
 

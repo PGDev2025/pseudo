@@ -147,6 +147,15 @@
       inputC.value = p.c;
     });
 
+    // Support ?preset=... deep links from / and /splp/
+    const urlPreset = new URLSearchParams(window.location.search).get("preset");
+    if (urlPreset && PRESETS[urlPreset]) {
+      presetSelect.value = urlPreset;
+      inputA.value = PRESETS[urlPreset].A;
+      inputB.value = PRESETS[urlPreset].b;
+      inputC.value = PRESETS[urlPreset].c;
+    }
+
     let pyodide = null;
 
     async function initRuntime() {

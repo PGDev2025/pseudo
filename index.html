@@ -27,17 +27,18 @@
 
   <main class="container">
     <section class="hero">
-      <div class="eyebrow">Executable Credibility · Exact Certificates</div>
-      <h1>From Paper to Verified Software — Without Waiting on Formalization.</h1>
+      <div class="eyebrow">Executable Credibility · Paper → Verified Software</div>
+      <h1>Turn Theoretical &amp; AI-Assisted Papers Into Self-Verifying Software.</h1>
       <p class="lead">
-        Theoretical and AI-assisted math papers face a growing credibility gap: peer review is slow,
-        and full formalization in Lean takes months. <strong>PSEUDO</strong> bridges that gap by turning
-        algorithms directly into runnable, modular Python applications backed by
-        <strong>100% exact rational certificates</strong>.
+        Modern theoretical and AI-assisted math papers face a trust bottleneck: peer review is slow,
+        and full formalization in Lean takes months. <strong>PSEUDO</strong> is an open-source
+        initiative that bridges that gap—translating papers directly into modular Python packages
+        whose outputs are backed by <strong>100% exact rational (<code>Fraction</code>) certificates</strong>.
       </p>
       <div class="cta-row">
         <a href="splp/" class="btn btn-primary">Explore SPLP →</a>
         <a href="splp/playground/" class="btn btn-secondary">Launch Browser Playground</a>
+        <a href="https://github.com/PGDev2025/pseudo-splp" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub: PGDev2025/pseudo-splp</a>
       </div>
     </section>
 
@@ -90,12 +91,13 @@
         <div class="card">
           <div class="card-header">
             <h3>SPLP — Strongly Polynomial LP</h3>
-            <span class="badge badge-green">v0.1.0 · 43/43 tests</span>
+            <span class="badge badge-green">PyPI v0.1.1 · 43/43 tests</span>
           </div>
           <p style="margin-bottom: 1rem;">
-            Prototype of the deterministic strongly polynomial linear programming framework
-            (<a href="https://github.com/openai/math/blob/main/preprints/Strongly-polynomial-linear-programming-November-24-2026/README.md" target="_blank" rel="noopener noreferrer">Nov 24, 2026 preprint</a>).
-            Returns exact <code>Fraction</code> certificates for strict complementarity, unbounded rays, and Farkas infeasibility.
+            Our first PSEUDO implementation, built from the
+            <a href="https://github.com/openai/math/blob/main/preprints/Strongly-polynomial-linear-programming-November-24-2026/README.md" target="_blank" rel="noopener noreferrer">Nov 24, 2026 OpenAI Math preprint</a>.
+            We turned the paper into a tested PyPI package (<code>pip install pseudo-splp</code>) with
+            an independent <code>Fraction</code> verifier and a live WebAssembly playground.
           </p>
           <div class="cta-row">
             <a href="splp/" class="btn btn-secondary">Read Architecture</a>

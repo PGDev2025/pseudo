@@ -27,7 +27,7 @@
 
   <main class="container">
     <section class="hero">
-      <div class="eyebrow">PSEUDO / SPLP · pseudo-splp v0.1.0</div>
+      <div class="eyebrow">PSEUDO / SPLP · PyPI v0.1.1 · pip install pseudo-splp</div>
       <h1>Strongly Polynomial Linear Programming</h1>
       <p class="lead">
         Solving $\max c^\top x \text{ s.t. } Ax \le b$ by decoupling coordinate magnitude disparities
@@ -38,24 +38,41 @@
       <div class="cta-row">
         <a href="playground/" class="btn btn-primary">Run in Browser Playground →</a>
         <a href="https://github.com/PGDev2025/pseudo-splp" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub: PGDev2025/pseudo-splp</a>
+        <a href="https://pypi.org/project/pseudo-splp/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">PyPI Package</a>
         <a href="#quickstart" class="btn btn-secondary">Python Quickstart</a>
       </div>
     </section>
 
     <section class="section">
-      <h2 class="section-title">Paper Basis &amp; Attribution</h2>
+      <h2 class="section-title">Paper Basis vs. What We Built</h2>
       <p class="section-sub">
-        This implementation is directly based on the OpenAI Math preprint
-        <a href="https://github.com/openai/math/blob/main/preprints/Strongly-polynomial-linear-programming-November-24-2026/README.md" target="_blank" rel="noopener noreferrer"><strong>Strongly Polynomial Linear Programming (November 24, 2026)</strong></a>.
+        Clear attribution between the underlying theoretical preprint and the engineering, verification,
+        and hardening work contributed in <code>pseudo-splp</code>.
       </p>
-      <div class="card">
-        <p>
-          <strong>Basis in PSEUDO:</strong> Rather than waiting solely for full formalization in a proof assistant,
-          <code>pseudo-splp</code> translates the paper's four core mechanisms—<em>Logarithmic Compression on Demand</em>,
-          <em>Geometric Calibration</em>, <em>LP Label Testing</em>, and <em>Extremal Price Search</em>—along with
-          <em>Support Shrinking</em> into a modular Python package, pairing fast numerical inner search with an
-          independent 100% exact <code>fractions.Fraction</code> certificate verifier.
-        </p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h3>The Paper Basis (Theory)</h3>
+            <span class="badge badge-blue">Nov 24, 2026 Preprint</span>
+          </div>
+          <p>
+            Defines the mathematical framework: homogenized primal/dual subspaces ($C, C^\perp, W$),
+            logarithmic compression on demand, geometric calibration, bounded LP label tests,
+            extremal price search, and support shrinking for exact witness recovery.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3>Our Contribution (PSEUDO)</h3>
+            <span class="badge badge-green">Engineering &amp; Verification</span>
+          </div>
+          <p>
+            Translated the paper into a typed, 12-module PyPI package (<code>pseudo-splp</code>);
+            built an independent 100% exact <code>Fraction</code> verifier (<code>verify_certificate</code>);
+            hardened edge cases (<code>m=0</code>, <code>1e-10</code> near-infeasible gaps, $2^{20}$ vs $2^{-20}$
+            disparities) across 43 tests; and shipped a zero-backend Pyodide playground.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -182,7 +199,7 @@
           <span>bash</span>
           <button class="copy-btn" type="button">Copy</button>
         </div>
-        <pre>pip install "git+https://github.com/PGDev2025/pseudo-splp.git"</pre>
+        <pre>pip install pseudo-splp</pre>
       </div>
       <div class="code-wrap">
         <div class="code-bar">
